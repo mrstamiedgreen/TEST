@@ -20,6 +20,8 @@
         <button id="search-btn">Search</button>
       </div>
 
+      <div id="recent-searches" class="recent-searches hidden"></div>
+
       <div id="error-message" class="error hidden"></div>
 
       <div id="weather-card" class="weather-card hidden">
@@ -31,9 +33,12 @@
           <img id="weather-icon" src="" alt="Weather icon" />
         </div>
 
-        <div class="weather-temp">
-          <span id="temperature"></span>
-          <span class="unit">°F</span>
+        <div class="temp-row">
+          <div class="weather-temp">
+            <span id="temperature"></span>
+            <span class="unit" id="unit-label">°F</span>
+          </div>
+          <button id="unit-toggle" class="unit-toggle-btn">°C</button>
         </div>
         <p id="weather-description"></p>
 
@@ -56,6 +61,8 @@
           </div>
         </div>
       </div>
+
+      <div id="forecast" class="forecast hidden"></div>
 
       <div id="loading" class="loading hidden">Fetching weather data...</div>
     </div>
