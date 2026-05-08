@@ -1,4 +1,3 @@
-const API_KEY = 'da2150e93fe2f162bdc9bc046751137f';
 const BASE_URL = 'https://api.openweathermap.org/data/2.5/weather';
 
 const cityInput   = document.getElementById('city-input');
