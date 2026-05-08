@@ -95,17 +95,18 @@ function renderForecast(data) {
 }
 
 function processForecast(data) {
+  const today = new Date().toISOString().split('T')[0];
   const days = {};
   data.list.forEach(entry => {
     const date = entry.dt_txt.split(' ')[0];
+    if (date === today) return;
     if (!days[date]) days[date] = { entries: [], min: Infinity, max: -Infinity };
     days[date].entries.push(entry);
     days[date].min = Math.min(days[date].min, entry.main.temp_min);
     days[date].max = Math.max(days[date].max, entry.main.temp_max);
   });
 
-  // Slice from index 1 to skip today (which has partial data)
-  return Object.keys(days).sort().slice(1, 6).map(date => {
+  return Object.keys(days).sort().slice(0, 5).map(date => {
     const d      = days[date];
     const midday = d.entries.find(e => e.dt_txt.includes('12:00:00')) || d.entries[0];
     return { date, icon: midday.weather[0].icon, description: midday.weather[0].description, min: d.min, max: d.max };
